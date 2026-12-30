@@ -16,8 +16,9 @@ from cs285.infrastructure import pytorch_util as ptu
 def sample_trajectory(env, policy, max_path_length, render=False):
     """Sample a rollout in the environment from a policy."""
     
-    # initialize env for the beginning of a new rollout
     ob =  env.reset() # TODO: initial observation after resetting the env
+    if isinstance(ob, tuple):
+        ob = ob[0]
 
     # init vars
     obs, acs, rewards, next_obs, terminals, image_obs = [], [], [], [], [], []

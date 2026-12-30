@@ -143,7 +143,7 @@ class MLPPolicySL(BasePolicy, nn.Module, metaclass=abc.ABCMeta):
         # `torch.distributions.Distribution` object. It's up to you!
         
         mean = self.mean_net(observation)
-        std = torch.exp(self.logstd)
+        std = torch.exp(torch.clamp(self.logstd, -20, 2))
         return distributions.Normal(mean, std)
         
         raise NotImplementedError
